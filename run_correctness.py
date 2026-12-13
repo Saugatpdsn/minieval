@@ -2,7 +2,7 @@
 import json
 import pandas as pd
 
-from evaluator.hallucination import evaluate_hallucination
+from evaluator.correctness import evaluate_correctness
 
 
 def main():
@@ -16,45 +16,39 @@ def main():
     results = []
 
     for item in dataset:
-        scores = evaluate_hallucination(
-            context=item["context"],
+        scores = evaluate_correctness(
+            reference=item["reference_answer"],
             generated=item["generated_answer"]
         )
 
         results.append({
             "id": item["id"],
             "question": item["question"],
-            "total_claims": scores["total_claims"],
-            "supported_claims": scores["supported_claims"],
-            "unsupported_claims": scores["unsupported_claims"],
-            "hallucination_score": scores["hallucination_score"],
-            "unsupported_claim_ratio": scores["unsupported_claim_ratio"]
+            **scores
         })
-
-        print(f"\nTest Case {item['id']}: {item['question']}")
-
-        for claim in scores["claim_details"]:
-            print(f"Claim: {claim['claim']}")
-            print(f"Supported: {claim['is_supported']}")
-            print(f"Reason: {claim['reason']}")
 
     df = pd.DataFrame(results)
 
-    print("\n========== HALLUCINATION EVALUATION ==========\n")
+    print("\n========== CORRECTNESS EVALUATION ==========\n")
     print(df.to_string(index=False))
 
     print("\n========== AVERAGE SCORES ==========\n")
-    print(df[[
-        "hallucination_score",
-        "unsupported_claim_ratio"
-    ]].mean().round(4))
+
+    score_columns = [
+        "exact_match",
+        "keyword_f1",
+        "lexical_similarity",
+        "correctness_score"
+    ]
+
+    print(df[score_columns].mean().round(4))
 
     df.to_csv(
-        "reports/hallucination_results.csv",
+        "reports/correctness_results.csv",
         index=False
     )
 
-    print("\nResults saved to reports/hallucination_results.csv")
+    print("\nResults saved to reports/correctness_results.csv")
 
 
 if __name__ == "__main__":
