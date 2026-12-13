@@ -47,5 +47,199 @@
     "context": "Python was created by Guido van Rossum.",
     "claim": "Python was created by Guido van Rossum and released in 1991.",
     "expected": "insufficient_evidence"
+  },
+  {
+    "id": 9,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java was not created by James Gosling.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 10,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java was created by Guido van Rossum.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 11,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was released in 1995.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 12,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was not released in 1991.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 13,
+    "context": "Python is a high-level interpreted programming language.",
+    "claim": "Python is not a high-level programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 14,
+    "context": "Python is a low-level programming language.",
+    "claim": "Python is a high-level programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 15,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java was created by James Gosling.",
+    "expected": "supported"
+  },
+  {
+    "id": 16,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was invented by Guido van Rossum.",
+    "expected": "supported"
+  },
+  {
+    "id": 17,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was launched in 1991.",
+    "expected": "supported"
+  },
+  {
+    "id": 18,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Guido van Rossum developed Python.",
+    "expected": "supported"
+  },
+  {
+    "id": 19,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java was developed by James Gosling.",
+    "expected": "supported"
+  },
+  {
+    "id": 20,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Dennis Ritchie.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 21,
+    "context": "Java was first released in 1995.",
+    "claim": "Java was first released in 1996.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 22,
+    "context": "Python was released in 1991.",
+    "claim": "Python was not released in 1991.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 23,
+    "context": "Python is a high-level programming language.",
+    "claim": "Python is not a high-level programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 24,
+    "context": "Python is a low-level programming language.",
+    "claim": "Python is not a low-level programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 25,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python supports quantum computing.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 26,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java supports machine learning applications.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 27,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was released in 1991.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 28,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was created by Guido van Rossum.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 29,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum and released in 1991.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 30,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was released in 1991 and created in 1995.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 31,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum and invented by James Gosling.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 32,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum and invented by Guido van Rossum.",
+    "expected": "supported"
+  },
+  {
+    "id": 33,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was developed by Guido van Rossum.",
+    "expected": "supported"
+  },
+  {
+    "id": 34,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was invented by James Gosling.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 35,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was introduced in 1991.",
+    "expected": "supported"
+  },
+  {
+    "id": 36,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was launched in 1995.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 37,
+    "context": "Python is a high-level interpreted programming language.",
+    "claim": "Python is a high-level programming language.",
+    "expected": "supported"
+  },
+  {
+    "id": 38,
+    "context": "Python is a high-level interpreted programming language.",
+    "claim": "Python is a low-level interpreted programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 39,
+    "context": "Java was created by James Gosling.",
+    "claim": "Python was created by Guido van Rossum.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 40,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Java was created by James Gosling.",
+    "expected": "insufficient_evidence"
   }
 ]
+
+
