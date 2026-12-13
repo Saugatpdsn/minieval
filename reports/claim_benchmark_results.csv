@@ -1,0 +1,9 @@
+id,claim,expected,predicted,correct,similarity
+1,Python was not created by Guido van Rossum.,contradicted,supported,False,0.8598
+2,Guido van Rossum created Python.,supported,supported,True,0.9569
+3,Java was created by Guido van Rossum.,contradicted,contradicted,True,0.0
+4,Python was released in 1991 and created in 1995.,insufficient_evidence,contradicted,False,0.0
+5,Python is a low-level interpreted programming language.,contradicted,supported,False,0.9402
+6,Guido van Rossum created Java.,insufficient_evidence,insufficient_evidence,True,0.5799
+7,Python was initially released in 1991.,supported,supported,True,0.9759
+8,Python was created by Guido van Rossum and released in 1991.,insufficient_evidence,contradicted,False,0.0

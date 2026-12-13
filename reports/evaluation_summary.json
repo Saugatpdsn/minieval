@@ -1,6 +1,6 @@
 {
-    "correctness_score": 0.6156,
+    "correctness_score": 0.7727,
     "faithfulness_score": 0.6405,
-    "relevancy_score": 0.1561,
+    "relevancy_score": 0.7251,
     "hallucination_score": 0.5
 }

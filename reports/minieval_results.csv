@@ -1,7 +1,7 @@
 id,question,correctness_score,faithfulness_score,relevancy_score,hallucination_score,unsupported_claim_ratio
-1,What is Python?,1.0,1.0,0.1458,1.0,0.0
-2,Who created Python?,0.3421,0.5,0.1597,0.0,1.0
-3,What is RAG?,1.0,0.7143,0.0554,1.0,0.0
-4,What is machine learning?,0.1187,0.25,0.2071,0.0,1.0
-5,What is LangGraph?,1.0,0.8333,0.1263,1.0,0.0
-6,What is an LLM hallucination?,0.233,0.5455,0.2423,0.0,1.0
+1,What is Python?,1.0,1.0,0.8368,1.0,0.0
+2,Who created Python?,0.5647,0.5,0.8123,0.0,1.0
+3,What is RAG?,1.0,0.7143,0.4964,1.0,0.0
+4,What is machine learning?,0.4793,0.25,0.8039,0.0,1.0
+5,What is LangGraph?,1.0,0.8333,0.6689,1.0,0.0
+6,What is an LLM hallucination?,0.5924,0.5455,0.7324,0.0,1.0

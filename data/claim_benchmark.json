@@ -1,0 +1,75 @@
+
+[
+  {
+    "id": 1,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum.",
+    "expected": "supported"
+  },
+  {
+    "id": 2,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was first released in 1991.",
+    "expected": "supported"
+  },
+  {
+    "id": 3,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java was created by James Gosling.",
+    "expected": "supported"
+  },
+  {
+    "id": 4,
+    "context": "Python is a high-level interpreted programming language.",
+    "claim": "Python is a high-level interpreted programming language.",
+    "expected": "supported"
+  },
+  {
+    "id": 5,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by James Gosling.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 6,
+    "context": "Python was first released in 1991.",
+    "claim": "Python was first released in 1995.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 7,
+    "context": "Python was created by Guido van Rossum. Java was created by James Gosling.",
+    "claim": "Python was created by James Gosling.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 8,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java was created by Guido van Rossum.",
+    "expected": "contradicted"
+  },
+  {
+    "id": 9,
+    "context": "Python is a high-level programming language.",
+    "claim": "Python supports quantum computing.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 10,
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python is used in space exploration.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 11,
+    "context": "Java was created by James Gosling.",
+    "claim": "Java is commonly used for web development.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": 12,
+    "context": "Python was first released in 1991.",
+    "claim": "Python is popular for artificial intelligence.",
+    "expected": "insufficient_evidence"
+  }
+]
