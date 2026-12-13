@@ -1,0 +1,7 @@
+id,question,total_claims,supported_claims,unsupported_claims,hallucination_score,unsupported_claim_ratio
+1,What is Python?,1,1,0,1.0,0.0
+2,Who created Python?,1,0,1,0.0,1.0
+3,What is RAG?,1,1,0,1.0,0.0
+4,What is machine learning?,1,0,1,0.0,1.0
+5,What is LangGraph?,1,1,0,1.0,0.0
+6,What is an LLM hallucination?,1,0,1,0.0,1.0

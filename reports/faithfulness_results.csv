@@ -1,0 +1,7 @@
+id,question,supported_keywords,total_keywords,faithfulness_score
+1,What is Python?,5,5,1.0
+2,Who created Python?,2,4,0.5
+3,What is RAG?,5,7,0.7143
+4,What is machine learning?,2,8,0.25
+5,What is LangGraph?,5,6,0.8333
+6,What is an LLM hallucination?,6,11,0.5455

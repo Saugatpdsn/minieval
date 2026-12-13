@@ -1,0 +1,7 @@
+id,question,exact_match,keyword_precision,keyword_recall,keyword_f1,lexical_similarity,correctness_score
+1,What is Python?,1.0,1.0,1.0,1.0,1.0,1.0
+2,Who created Python?,0.0,0.5,0.4,0.4444,0.4176,0.3421
+3,What is RAG?,1.0,1.0,1.0,1.0,1.0,1.0
+4,What is machine learning?,0.0,0.25,0.25,0.25,0.0873,0.1187
+5,What is LangGraph?,1.0,1.0,1.0,1.0,1.0,1.0
+6,What is an LLM hallucination?,0.0,0.3636,0.5,0.4211,0.2134,0.233

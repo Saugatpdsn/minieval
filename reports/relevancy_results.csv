@@ -1,0 +1,7 @@
+id,question,relevancy_score
+1,What is Python?,0.1458
+2,Who created Python?,0.1597
+3,What is RAG?,0.0554
+4,What is machine learning?,0.2071
+5,What is LangGraph?,0.1263
+6,What is an LLM hallucination?,0.2423
