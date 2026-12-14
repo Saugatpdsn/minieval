@@ -1,0 +1,213 @@
+
+[
+  {
+    "id": "ADV001",
+    "category": "conflicting_evidence",
+    "context": "Python was created by Guido van Rossum. Another historical record states that Python was created by James Gosling.",
+    "claim": "Python was created by Guido van Rossum.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV002",
+    "category": "conflicting_evidence",
+    "context": "Python was created by Guido van Rossum. A separate source confirms that Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV003",
+    "category": "conflicting_evidence",
+    "context": "Python was first released in 1991. Another record states that Python was first released in 1994.",
+    "claim": "Python was first released in 1991.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV004",
+    "category": "conflicting_evidence",
+    "context": "Java was developed by James Gosling. Another record states that Java was developed by James Gosling.",
+    "claim": "Java was developed by James Gosling.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV005",
+    "category": "negation",
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was not created by Guido van Rossum.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV006",
+    "category": "negation",
+    "context": "Python was not created by James Gosling.",
+    "claim": "Python was created by James Gosling.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV007",
+    "category": "negation",
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum and was not created by James Gosling.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV008",
+    "category": "negation",
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was not not created by Guido van Rossum.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV009",
+    "category": "active_voice",
+    "context": "Guido van Rossum created Python.",
+    "claim": "Python was created by Guido van Rossum.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV010",
+    "category": "active_voice",
+    "context": "James Gosling developed Java.",
+    "claim": "Java was developed by James Gosling.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV011",
+    "category": "active_voice",
+    "context": "Guido van Rossum created Python.",
+    "claim": "Python was created by James Gosling.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV012",
+    "category": "numerical_trap",
+    "context": "Python was first released in 1991.",
+    "claim": "Python was first released in 1992.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV013",
+    "category": "numerical_trap",
+    "context": "Python was first released in 1991.",
+    "claim": "Python was first released in 1991.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV014",
+    "category": "numerical_trap",
+    "context": "The system supports 16 GB of memory.",
+    "claim": "The system supports 32 GB of memory.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV015",
+    "category": "numerical_trap",
+    "context": "The model was trained using 1000 examples.",
+    "claim": "The model was trained using 100 examples.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV016",
+    "category": "entity_mismatch",
+    "context": "Python was created by Guido van Rossum. Java was developed by James Gosling.",
+    "claim": "Java was developed by Guido van Rossum.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV017",
+    "category": "entity_mismatch",
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Java was created by Guido van Rossum.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV018",
+    "category": "entity_mismatch",
+    "context": "Java was developed by James Gosling.",
+    "claim": "Python was developed by James Gosling.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV019",
+    "category": "semantic_trap",
+    "context": "Python is a high-level programming language.",
+    "claim": "Python is a low-level programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV020",
+    "category": "semantic_trap",
+    "context": "Python is an interpreted programming language.",
+    "claim": "Python is a compiled programming language.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV021",
+    "category": "paraphrase",
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Guido van Rossum developed Python.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV022",
+    "category": "paraphrase",
+    "context": "Python was first released in 1991.",
+    "claim": "The initial release of Python happened in 1991.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV023",
+    "category": "missing_evidence",
+    "context": "Python is a programming language.",
+    "claim": "Python was created by Guido van Rossum.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV024",
+    "category": "missing_evidence",
+    "context": "Java is a programming language.",
+    "claim": "Java was released in 1995.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV025",
+    "category": "compound_claim",
+    "context": "Python was created by Guido van Rossum. Python was first released in 1991.",
+    "claim": "Python was created by Guido van Rossum and released in 1991.",
+    "expected": "supported"
+  },
+  {
+    "id": "ADV026",
+    "category": "compound_claim",
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum and released in 1991.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "ADV027",
+    "category": "compound_claim",
+    "context": "Python was created by Guido van Rossum. Python was first released in 1991.",
+    "claim": "Python was created by James Gosling and released in 1991.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV028",
+    "category": "attribute_negation",
+    "context": "Python is a high-level programming language.",
+    "claim": "Python is not a high-level programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV029",
+    "category": "attribute_negation",
+    "context": "Python is a high-level programming language.",
+    "claim": "Python is a low-level programming language.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "ADV030",
+    "category": "insufficient_evidence",
+    "context": "Python was created by Guido van Rossum.",
+    "claim": "Python was created by Guido van Rossum in 1991.",
+    "expected": "insufficient_evidence"
+  }
+]

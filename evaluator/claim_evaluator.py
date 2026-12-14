@@ -41,20 +41,46 @@ def normalize_value(value: str) -> str:
     return re.sub(r"\s+", " ", value.strip()).lower()
 
 
+
 def extract_relation_facts(text: str) -> dict:
     """
-    Extract selected facts from text.
+    Extract all selected subject-relation-object facts.
 
-    Example:
-    Python was created by Guido van Rossum.
-
-    ('python', 'created_by') -> {
-        'value': 'guido van rossum',
-        'negated': False
-    }
+    Multiple values for the same subject and relation
+    are preserved so conflicting evidence can be detected.
     """
 
     facts = {}
+
+    for sentence in extract_claims(text):
+        match = FACT_PATTERN.match(sentence)
+
+        if not match:
+            continue
+
+        subject = normalize_value(match.group("subject"))
+        verb = match.group("verb").lower()
+        prep = match.group("prep").lower()
+        obj = normalize_value(match.group("object"))
+
+        if verb in {"created", "invented", "developed"} and prep == "by":
+            relation = "created_by"
+
+        elif verb in {"released", "launched", "introduced"} and prep == "in":
+            relation = "released_in"
+
+        else:
+            continue
+
+        fact_key = (subject, relation)
+
+        facts.setdefault(fact_key, []).append({
+            "value": obj,
+            "negated": bool(match.group("negation")),
+        })
+
+    return facts
+
 
     for sentence in extract_claims(text):
         match = FACT_PATTERN.match(sentence)
@@ -106,38 +132,76 @@ def extract_attributes(text: str) -> dict:
     return attributes
 
 
+
 def check_fact_contradiction(claim: str, context: str):
     """
-    Check for contradictions involving the same subject and relation.
+    Check whether the claim conflicts with any context fact.
     """
 
     claim_facts = extract_relation_facts(claim)
     context_facts = extract_relation_facts(context)
 
-    for fact_key, claim_fact in claim_facts.items():
-        context_fact = context_facts.get(fact_key)
+    for fact_key, claim_fact_list in claim_facts.items():
 
-        if context_fact is None:
+        context_fact_list = context_facts.get(fact_key, [])
+
+        if not context_fact_list:
             continue
 
         subject, relation = fact_key
 
-        # Different object values contradict each other.
-        if claim_fact["value"] != context_fact["value"]:
-            return True, (
-                f"Fact mismatch: {subject} has relation '{relation}'. "
-                f"Claim says '{claim_fact['value']}', "
-                f"but context says '{context_fact['value']}'."
-            )
+        for claim_fact in claim_fact_list:
 
-        # Opposite polarity contradicts the context.
-        if claim_fact["negated"] != context_fact["negated"]:
+            for context_fact in context_fact_list:
+
+                if claim_fact["value"] != context_fact["value"]:
+                    return True, (
+                        f"Fact mismatch: {subject} has relation "
+                        f"'{relation}'. Claim says "
+                        f"'{claim_fact['value']}', but context says "
+                        f"'{context_fact['value']}'."
+                    )
+
+                if claim_fact["negated"] != context_fact["negated"]:
+                    return True, (
+                        f"Negation conflict for {subject} "
+                        f"and relation '{relation}'."
+                    )
+
+    return False, None
+
+
+
+def check_conflicting_evidence(claim: str, context: str):
+    """
+    Detect multiple conflicting values in the context
+    for a fact expressed by the claim.
+    """
+
+    claim_facts = extract_relation_facts(claim)
+    context_facts = extract_relation_facts(context)
+
+    for fact_key in claim_facts:
+
+        context_fact_list = context_facts.get(fact_key, [])
+
+        if len(context_fact_list) < 2:
+            continue
+
+        values = {
+            (fact["value"], fact["negated"])
+            for fact in context_fact_list
+        }
+
+        if len(values) > 1:
             return True, (
-                f"Negation conflict: claim and context express "
-                f"opposite polarity for {subject} and '{relation}'."
+                f"Conflicting context evidence for "
+                f"{fact_key[0]} and relation '{fact_key[1]}'. "
+                f"The context contains multiple different values."
             )
 
     return False, None
+
 
 
 def check_attribute_contradiction(claim: str, context: str):
@@ -190,19 +254,19 @@ def _evaluate_atomic_claim(claim: str, context: str) -> dict:
             "reason": "Claim or context is empty.",
         }
 
-    # 1. Check subject-relation-object contradictions.
-    contradiction, reason = check_fact_contradiction(claim, context)
+    # 1. Check whether the context itself contains conflicting facts.
+    conflicting, reason = check_conflicting_evidence(claim, context)
 
-    if contradiction:
+    if conflicting:
         return {
             "claim": claim,
-            "status": "contradicted",
+            "status": "insufficient_evidence",
             "similarity": 0.0,
             "reason": reason,
         }
 
-    # 2. Check selected attribute contradictions.
-    contradiction, reason = check_attribute_contradiction(claim, context)
+    # 2. Check subject-relation-object contradictions.
+    contradiction, reason = check_fact_contradiction(claim, context)
 
     if contradiction:
         return {
