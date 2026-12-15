@@ -5,20 +5,20 @@ ADV003,conflicting_evidence,Python was first released in 1991.,insufficient_evid
 ADV004,conflicting_evidence,Java was developed by James Gosling.,supported,supported,True,1.0
 ADV005,negation,Python was not created by Guido van Rossum.,contradicted,contradicted,True,0.0
 ADV006,negation,Python was created by James Gosling.,contradicted,contradicted,True,0.0
-ADV007,negation,Python was created by Guido van Rossum and was not created by James Gosling.,supported,supported,True,0.8248
+ADV007,negation,Python was created by Guido van Rossum and was not created by James Gosling.,supported,contradicted,False,0.0
 ADV008,negation,Python was not not created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.0
 ADV009,active_voice,Python was created by Guido van Rossum.,supported,supported,True,0.965
 ADV010,active_voice,Java was developed by James Gosling.,supported,supported,True,0.9593
-ADV011,active_voice,Python was created by James Gosling.,contradicted,contradicted,True,0.0
+ADV011,active_voice,Python was created by James Gosling.,contradicted,insufficient_evidence,False,0.7006
 ADV012,numerical_trap,Python was first released in 1992.,contradicted,contradicted,True,0.0
 ADV013,numerical_trap,Python was first released in 1991.,supported,supported,True,1.0
 ADV014,numerical_trap,The system supports 32 GB of memory.,insufficient_evidence,insufficient_evidence,True,0.0
-ADV015,numerical_trap,The model was trained using 100 examples.,insufficient_evidence,insufficient_evidence,True,0.0
+ADV015,numerical_trap,The model was trained using 100 examples.,insufficient_evidence,contradicted,False,0.0
 ADV016,entity_mismatch,Java was developed by Guido van Rossum.,contradicted,contradicted,True,0.0
 ADV017,entity_mismatch,Java was created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.5339
 ADV018,entity_mismatch,Python was developed by James Gosling.,insufficient_evidence,insufficient_evidence,True,0.643
 ADV019,semantic_trap,Python is a low-level programming language.,contradicted,contradicted,True,0.0
-ADV020,semantic_trap,Python is a compiled programming language.,insufficient_evidence,insufficient_evidence,True,0.0
+ADV020,semantic_trap,Python is a compiled programming language.,insufficient_evidence,contradicted,False,0.0
 ADV021,paraphrase,Guido van Rossum developed Python.,supported,supported,True,0.9421
 ADV022,paraphrase,The initial release of Python happened in 1991.,supported,supported,True,0.926
 ADV023,missing_evidence,Python was created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.6965

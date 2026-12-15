@@ -6,84 +6,72 @@ from evaluator.claim_extractor import extract_claims
 
 
 # ============================================================
-# 1. FACT EXTRACTION PATTERNS
+# 1. NORMALIZATION
 # ============================================================
 
-FACT_PATTERN = re.compile(
-    r"^\s*"
-    r"(?P<subject>[A-Z][A-Za-z0-9+#.-]*(?:\s+[A-Z][A-Za-z0-9+#.-]*)*)"
-    r"\s+was\s+"
-    r"(?P<negation>not\s+)?"
-    r"(?:(?i:first)\s+)?"
-    r"(?P<verb>(?i:created|invented|developed|released|launched|introduced))"
-    r"\s+(?P<prep>(?i:by|in))\s+"
-    r"(?P<object>[^.!?,;]+?)"
-    r"\s*$",
-    re.IGNORECASE,
-)
-
-# Recognize selected active-voice facts.
-ACTIVE_FACT_PATTERN = re.compile(
-    r"^\s*"
-    r"(?P<person>[A-Z][A-Za-z0-9+#.-]*(?:\s+[A-Z][A-Za-z0-9+#.-]*)*)"
-    r"\s+"
-    r"(?P<verb>created|invented|developed)"
-    r"\s+"
-    r"(?P<subject>[A-Z][A-Za-z0-9+#.-]*)"
-    r"\s*$",
-    re.IGNORECASE,
-)
-
-
-
-# Recognize a small set of opposing descriptive attributes.
-ATTRIBUTE_PATTERN = re.compile(
-    r"^\s*(?P<subject>[A-Z][A-Za-z0-9+#.-]*)"
-    r"\s+is\s+(?P<negation>not\s+)?"
-    r"(?:a\s+)?(?P<attribute>high-level|low-level)"
-    r"\b",
-    re.IGNORECASE,
-)
-
-
-OPPOSITE_ATTRIBUTES = {
-    "high-level": "low-level",
-    "low-level": "high-level",
+NUMBER_WORDS = {
+    "zero": "0",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
 }
 
+NUMBER_WORD_PATTERN = re.compile(
+    r"\b(" + "|".join(NUMBER_WORDS) + r")\b",
+    re.IGNORECASE,
+)
 
-# ============================================================
-# 2. NORMALIZATION
-# ============================================================
 
 def normalize_value(value: str) -> str:
-    """Normalize extracted fact values."""
+    """Normalize extracted values for comparison."""
 
-    return re.sub(r"\s+", " ", value.strip()).lower()
+    value = value.strip().lower()
+    value = re.sub(r"[.!?,;:]+$", "", value)
+    value = re.sub(r"\s+", " ", value)
+
+    value = NUMBER_WORD_PATTERN.sub(
+        lambda match: NUMBER_WORDS[match.group(0).lower()],
+        value,
+    )
+
+    value = re.sub(r"\b(a|an)\s+", "", value)
+
+    return value.strip()
+
+
+# ============================================================
+# 2. NUMERICAL EVIDENCE
+# ============================================================
+
+NUMERIC_PATTERN = re.compile(
+    r"\b\d[\d,]*(?:\.\d+)?"
+    r"(?:\s*(?:gb|mb|kb|tb|bytes?|examples|records|tokens|"
+    r"parameters|years|months|kg|g|km|m|cm|mm|"
+    r"degrees?\s+celsius|degrees?\s+fahrenheit))?\b",
+    re.IGNORECASE,
+)
 
 
 def extract_numeric_values(text: str) -> set[str]:
-    """
-    Extract numbers with their adjacent units or descriptors.
-
-    Examples:
-        16 GB       -> 16 gb
-        1000 examples -> 1000 examples
-        1991        -> 1991
-    """
-
-    pattern = re.compile(
-        r"\b\d[\d,]*(?:\.\d+)?"
-        r"(?:\s+(?:gb|mb|kb|tb|bytes|examples|"
-        r"records|tokens|parameters|years|months))?\b",
-        re.IGNORECASE
-    )
+    """Extract normalized numerical values and adjacent units."""
 
     values = set()
 
-    for match in pattern.finditer(text):
+    normalized_text = NUMBER_WORD_PATTERN.sub(
+        lambda match: NUMBER_WORDS[match.group(0).lower()],
+        text,
+    )
+
+    for match in NUMERIC_PATTERN.finditer(normalized_text):
         value = normalize_value(match.group())
-        value = re.sub(r",", "", value)
+        value = value.replace(",", "")
         values.add(value)
 
     return values
@@ -91,11 +79,10 @@ def extract_numeric_values(text: str) -> set[str]:
 
 def check_numeric_evidence(claim: str, context: str):
     """
-    Check whether numerical details in a claim
-    are actually present in the context.
+    Check whether numerical details in a claim appear in context.
 
-    Missing numerical evidence produces insufficient evidence,
-    not automatically contradicted.
+    This is a fallback check. Relation-specific numerical
+    contradictions are handled by the fact extractor.
     """
 
     claim_values = extract_numeric_values(claim)
@@ -105,26 +92,24 @@ def check_numeric_evidence(claim: str, context: str):
 
     if missing_values:
         return True, (
-            f"Unsupported numerical detail(s): "
+            "Unsupported numerical detail(s): "
             f"{', '.join(sorted(missing_values))}. "
-            f"The context does not establish these values."
+            "The context does not establish these values."
         )
 
     return False, None
 
 
 # ============================================================
-# 3. FACT CANDIDATE SENTENCE EXTRACTION
+# 3. FACT CANDIDATE SENTENCES
 # ============================================================
 
 def get_fact_candidate_sentences(text: str) -> list[str]:
     """
-    Remove reporting introductions before extracting facts.
+    Remove common reporting introductions.
 
     Example:
-    'Another record states that Python was created by James'
-    becomes:
-    'Python was created by James'
+        Another record states that Python was created by Guido.
     """
 
     candidates = []
@@ -132,9 +117,9 @@ def get_fact_candidate_sentences(text: str) -> list[str]:
     for sentence in extract_claims(text):
 
         match = re.search(
-            r"\b(?:states?|reports?|says?)\s+that\s+(.+)$",
+            r"\b(?:states?|reports?|says?|claims?)\s+that\s+(.+)$",
             sentence,
-            re.IGNORECASE
+            re.IGNORECASE,
         )
 
         if match:
@@ -146,20 +131,72 @@ def get_fact_candidate_sentences(text: str) -> list[str]:
 
 
 # ============================================================
-# 4. RELATION FACT EXTRACTION
+# 4. FACT EXTRACTION HELPERS
 # ============================================================
 
+def _store_fact(
+    facts: dict,
+    subject: str,
+    relation: str,
+    value: str,
+    negated: bool = False,
+):
+    """Store a normalized subject-relation-value fact."""
+
+    subject = normalize_value(subject)
+    relation = normalize_value(relation)
+    value = normalize_value(value)
+
+    if not subject or not relation or not value:
+        return
+
+    fact_key = (subject, relation)
+
+    facts.setdefault(fact_key, []).append({
+        "value": value,
+        "negated": negated,
+    })
+
+
+def _clean_object(value: str) -> str:
+    """Remove trailing punctuation and normalize an extracted object."""
+
+    value = value.strip().strip(" .!?;,")
+    return normalize_value(value)
+
+
+# ============================================================
+# 5. RELATION FACT EXTRACTION
+# ============================================================
 
 def extract_relation_facts(text: str) -> dict:
     """
     Extract selected subject-relation-object facts.
 
-    Supports:
-    1. Passive voice:
-       Python was created by Guido van Rossum.
+    Supported structures include:
 
-    2. Active voice:
-       Guido van Rossum created Python.
+    Passive:
+        Python was created by Guido van Rossum.
+        Mona Lisa was painted by Leonardo da Vinci.
+        Eiffel Tower was completed in 1889.
+
+    Location:
+        Eiffel Tower is located in Paris.
+
+    Active:
+        Earth revolves around the Sun.
+        Sound requires a medium.
+        Device weighs 2 kg.
+
+    Descriptive:
+        Whale is a mammal.
+        Earth is flat.
+        Gold has chemical symbol Au.
+        Triangle has four sides.
+
+    Capital:
+        Canberra is the capital of Australia.
+        Capital of Australia is Canberra.
 
     Multiple values are preserved for conflict detection.
     """
@@ -168,86 +205,324 @@ def extract_relation_facts(text: str) -> dict:
 
     for sentence in get_fact_candidate_sentences(text):
 
-        # --------------------------------------------
-        # First: Try passive-voice extraction.
-        # --------------------------------------------
+        sentence = sentence.strip().rstrip(" .!?")
 
-        match = FACT_PATTERN.match(sentence)
+        if not sentence:
+            continue
+
+        matched = False
+
+        # ----------------------------------------------------
+        # A. Passive voice
+        # ----------------------------------------------------
+
+        passive_pattern = re.compile(
+            r"^(?P<subject>.+?)\s+was\s+"
+            r"(?P<negation>not\s+)?"
+            r"(?P<verb>created|invented|developed|painted|"
+            r"released|launched|introduced|completed)\s+"
+            r"(?P<prep>by|in)\s+"
+            r"(?P<object>.+)$",
+            re.IGNORECASE,
+        )
+
+        match = passive_pattern.match(sentence)
 
         if match:
-
-            subject = normalize_value(match.group("subject"))
+            subject = match.group("subject")
             verb = match.group("verb").lower()
             prep = match.group("prep").lower()
-            obj = normalize_value(match.group("object"))
-
-            # Remove an additional creation-year detail from the creator value.
-            # Example: "Guido van Rossum in 1991" -> "Guido van Rossum"
-            if verb in {"created", "invented", "developed"} and prep == "by":
-                obj = re.sub(
-                    r"\s+in\s+\d{4}$",
-                    "",
-                    obj
-                ).strip()
+            obj = _clean_object(match.group("object"))
             negated = bool(match.group("negation"))
 
-            if verb in {"created", "invented", "developed"} and prep == "by":
-                relation = "created_by"
+            if prep == "by" and verb in {
+                "created", "invented", "developed", "painted"
+            }:
+                relation = f"{verb}_by"
 
-            elif verb in {"released", "launched", "introduced"} and prep == "in":
-                relation = "released_in"
+            elif prep == "in" and verb in {
+                "released", "launched", "introduced", "completed"
+            }:
+                relation = f"{verb}_in"
 
             else:
-                continue
+                relation = None
 
-        else:
+            if relation:
+                # Do not include a trailing creation year in creator name.
+                if relation in {
+                    "created_by", "invented_by", "developed_by"
+                }:
+                    obj = re.sub(r"\s+in\s+\d{4}$", "", obj)
 
-            # ----------------------------------------
-            # Second: Try active-voice extraction.
-            # ----------------------------------------
+                _store_fact(
+                    facts, subject, relation, obj, negated
+                )
+                matched = True
 
-            match = ACTIVE_FACT_PATTERN.match(sentence)
+        if matched:
+            continue
+
+        # ----------------------------------------------------
+        # B. Location
+        # ----------------------------------------------------
+
+        location_pattern = re.compile(
+            r"^(?P<subject>.+?)\s+"
+            r"(?P<negation>is\s+not|is|was\s+not|was)\s+"
+            r"located\s+in\s+(?P<object>.+)$",
+            re.IGNORECASE,
+        )
+
+        match = location_pattern.match(sentence)
+
+        if match:
+            _store_fact(
+                facts,
+                match.group("subject"),
+                "located_in",
+                match.group("object"),
+                "not" in match.group("negation").lower(),
+            )
+            continue
+
+        # ----------------------------------------------------
+        # C. Capital relationships
+        # ----------------------------------------------------
+
+        capital_pattern = re.compile(
+            r"^(?P<city>.+?)\s+is\s+"
+            r"(?P<negation>not\s+)?"
+            r"the\s+capital\s+of\s+(?P<country>.+)$",
+            re.IGNORECASE,
+        )
+
+        match = capital_pattern.match(sentence)
+
+        if match:
+            _store_fact(
+                facts,
+                match.group("country"),
+                "capital",
+                match.group("city"),
+                bool(match.group("negation")),
+            )
+            continue
+
+        reverse_capital_pattern = re.compile(
+            r"^capital\s+of\s+(?P<country>.+?)\s+"
+            r"is\s+(?P<city>.+)$",
+            re.IGNORECASE,
+        )
+
+        match = reverse_capital_pattern.match(sentence)
+
+        if match:
+            _store_fact(
+                facts,
+                match.group("country"),
+                "capital",
+                match.group("city"),
+            )
+            continue
+
+        # ----------------------------------------------------
+        # D. Chemical symbol
+        # ----------------------------------------------------
+
+        symbol_pattern = re.compile(
+            r"^(?P<subject>.+?)\s+"
+            r"has\s+(?P<negation>no\s+)?"
+            r"chemical\s+symbol\s+(?P<object>[A-Za-z]{1,3})$",
+            re.IGNORECASE,
+        )
+
+        match = symbol_pattern.match(sentence)
+
+        if match:
+            _store_fact(
+                facts,
+                match.group("subject"),
+                "chemical_symbol",
+                match.group("object"),
+                bool(match.group("negation")),
+            )
+            continue
+
+        # ----------------------------------------------------
+        # E. Generic copula: X is (not) a Y
+        # ----------------------------------------------------
+
+        copula_pattern = re.compile(
+            r"^(?P<subject>.+?)\s+"
+            r"(?P<negation>is\s+not|is|are\s+not|are|"
+            r"was\s+not|was|were\s+not|were)\s+"
+            r"(?P<object>.+)$",
+            re.IGNORECASE,
+        )
+
+        match = copula_pattern.match(sentence)
+
+        if match:
+            subject = match.group("subject")
+            object_value = match.group("object").strip()
+            negated = "not" in match.group("negation").lower()
+
+            object_value = re.sub(
+                r"^(?:a|an|the)\s+",
+                "",
+                object_value,
+                flags=re.IGNORECASE,
+            )
+
+            _store_fact(
+                facts,
+                subject,
+                "is",
+                object_value,
+                negated,
+            )
+            continue
+
+        # ----------------------------------------------------
+        # F. Active relation templates
+        # ----------------------------------------------------
+
+        active_patterns = [
+            (
+                r"^(?P<subject>.+?)\s+"
+                r"(?P<negation>does\s+not|do\s+not|"
+                r"did\s+not|does|do|did)\s+"
+                r"(?P<verb>revolve\s+around|orbit|"
+                r"require|contain|weigh|create|invent|develop)"
+                r"\s+(?P<object>.+)$",
+                "active",
+            ),
+            (
+                r"^(?P<subject>.+?)\s+"
+                r"(?P<negation>not\s+)?"
+                r"(?P<verb>revolves\s+around|orbits|"
+                r"requires|contains|weighs|creates|invents|develops)"
+                r"\s+(?P<object>.+)$",
+                "simple",
+            ),
+            (
+                r"^(?P<subject>.+?)\s+"
+                r"(?P<negation>does\s+not|do\s+not|"
+                r"does|do)\s+live\s+"
+                r"(?P<object>.+)$",
+                "live",
+            ),
+        ]
+
+        for pattern_text, pattern_type in active_patterns:
+            match = re.match(pattern_text, sentence, re.IGNORECASE)
 
             if not match:
                 continue
 
-            person = normalize_value(match.group("person"))
-            subject = normalize_value(match.group("subject"))
-            verb = match.group("verb").lower()
+            subject = match.group("subject")
+            object_value = match.group("object")
+            verb = match.groupdict().get("verb", "")
 
-            if verb not in {"created", "invented", "developed"}:
-                continue
+            negation = match.group("negation") or ""
+            negated = "not" in negation.lower()
 
-            relation = "created_by"
-            obj = person
-            negated = False
+            if pattern_type == "live":
+                relation = "live"
+            else:
+                verb = verb.lower()
+                verb = re.sub(r"s$", "", verb) if verb.endswith("s") else verb
 
-        # --------------------------------------------
-        # Store normalized fact.
-        # --------------------------------------------
+                if verb in {"revolve around", "revolves around"}:
+                    relation = "orbit"
+                elif verb == "orbit":
+                    relation = "orbit"
+                elif verb == "require":
+                    relation = "require"
+                elif verb == "contain":
+                    relation = "contain"
+                elif verb == "weigh":
+                    relation = "weigh"
+                elif verb == "create":
+                    relation = "created_by"
+                    subject, object_value = object_value, subject
+                elif verb == "invent":
+                    relation = "invented_by"
+                    subject, object_value = object_value, subject
+                elif verb == "develop":
+                    relation = "developed_by"
+                    subject, object_value = object_value, subject
+                else:
+                    relation = verb
 
-        fact_key = (subject, relation)
+            _store_fact(
+                facts,
+                subject,
+                relation,
+                object_value,
+                negated,
+            )
+            matched = True
+            break
 
-        facts.setdefault(fact_key, []).append({
-            "value": obj,
-            "negated": negated,
-        })
+        if matched:
+            continue
+
+        # ----------------------------------------------------
+        # G. Has a number of something
+        # ----------------------------------------------------
+
+        has_pattern = re.compile(
+            r"^(?P<subject>.+?)\s+has\s+"
+            r"(?P<negation>no\s+)?"
+            r"(?P<object>\d[\d,]*\s+.+)$",
+            re.IGNORECASE,
+        )
+
+        match = has_pattern.match(sentence)
+
+        if match:
+            object_value = match.group("object")
+            relation = "has"
+
+            if re.search(r"\bsides?\b", object_value, re.IGNORECASE):
+                relation = "has_sides"
+
+            _store_fact(
+                facts,
+                match.group("subject"),
+                relation,
+                object_value,
+                bool(match.group("negation")),
+            )
 
     return facts
 
 
+# ============================================================
+# 6. ATTRIBUTE EXTRACTION
+# ============================================================
 
-# ============================================================
-# 5. ATTRIBUTE EXTRACTION
-# ============================================================
+ATTRIBUTE_PATTERN = re.compile(
+    r"^\s*(?P<subject>[A-Za-z][A-Za-z0-9+#.-]*)"
+    r"\s+is\s+(?P<negation>not\s+)?"
+    r"(?:a\s+)?(?P<attribute>high-level|low-level)\b",
+    re.IGNORECASE,
+)
+
+OPPOSITE_ATTRIBUTES = {
+    "high-level": "low-level",
+    "low-level": "high-level",
+}
+
 
 def extract_attributes(text: str) -> dict:
-    """Extract selected descriptive attributes."""
+    """Extract selected high-level and low-level attributes."""
 
     attributes = {}
 
     for sentence in extract_claims(text):
-
         match = ATTRIBUTE_PATTERN.match(sentence)
 
         if not match:
@@ -259,25 +534,22 @@ def extract_attributes(text: str) -> dict:
         if match.group("negation"):
             attribute = f"not_{attribute}"
 
-        attributes[subject] = attribute
+        attributes.setdefault(subject, []).append(attribute)
 
     return attributes
 
 
 # ============================================================
-# 6. FACT CONTRADICTION DETECTION
+# 7. FACT CONTRADICTION DETECTION
 # ============================================================
 
 def check_fact_contradiction(claim: str, context: str):
-    """
-    Check whether the claim conflicts with any context fact.
-    """
+    """Check whether an extracted claim fact conflicts with context."""
 
     claim_facts = extract_relation_facts(claim)
     context_facts = extract_relation_facts(context)
 
     for fact_key, claim_fact_list in claim_facts.items():
-
         context_fact_list = context_facts.get(fact_key, [])
 
         if not context_fact_list:
@@ -286,10 +558,12 @@ def check_fact_contradiction(claim: str, context: str):
         subject, relation = fact_key
 
         for claim_fact in claim_fact_list:
-
             for context_fact in context_fact_list:
 
-                if claim_fact["value"] != context_fact["value"]:
+                if (
+                    claim_fact["value"] != context_fact["value"]
+                    or claim_fact["negated"] != context_fact["negated"]
+                ):
                     return True, (
                         f"Fact mismatch: {subject} has relation "
                         f"'{relation}'. Claim says "
@@ -297,42 +571,21 @@ def check_fact_contradiction(claim: str, context: str):
                         f"'{context_fact['value']}'."
                     )
 
-                if claim_fact["negated"] != context_fact["negated"]:
-                    return True, (
-                        f"Negation conflict for {subject} "
-                        f"and relation '{relation}'."
-                    )
-
     return False, None
 
 
 # ============================================================
-# 7. CONFLICTING EVIDENCE DETECTION
+# 8. CONFLICTING EVIDENCE DETECTION
 # ============================================================
 
 def check_conflicting_evidence(claim: str, context: str):
-    """
-    Detect multiple conflicting values in the context
-    for a fact expressed by the claim.
-
-    Example:
-    Context:
-        Python was created by Guido.
-        Python was created by James.
-
-    Result:
-        Insufficient evidence because the context conflicts.
-    """
+    """Detect multiple distinct values for a claimed fact."""
 
     claim_facts = extract_relation_facts(claim)
     context_facts = extract_relation_facts(context)
 
     for fact_key in claim_facts:
-
         context_fact_list = context_facts.get(fact_key, [])
-
-        if len(context_fact_list) < 2:
-            continue
 
         values = {
             (fact["value"], fact["negated"])
@@ -343,211 +596,131 @@ def check_conflicting_evidence(claim: str, context: str):
             return True, (
                 f"Conflicting context evidence for "
                 f"{fact_key[0]} and relation '{fact_key[1]}'. "
-                f"The context contains multiple different values."
+                "The context contains multiple different values."
             )
 
     return False, None
 
 
 # ============================================================
-# 8. ATTRIBUTE CONTRADICTION DETECTION
+# 9. ATTRIBUTE CONTRADICTION DETECTION
 # ============================================================
 
 def check_attribute_contradiction(claim: str, context: str):
-    """
-    Check selected opposing attributes such as
-    high-level and low-level.
-    """
+    """Check selected opposing descriptive attributes."""
 
     claim_attributes = extract_attributes(claim)
     context_attributes = extract_attributes(context)
 
-    for subject, claim_attribute in claim_attributes.items():
+    for subject, claim_values in claim_attributes.items():
+        context_values = context_attributes.get(subject, [])
 
-        context_attribute = context_attributes.get(subject)
+        for claim_attribute in claim_values:
+            for context_attribute in context_values:
 
-        if context_attribute is None:
-            continue
+                opposite = OPPOSITE_ATTRIBUTES.get(context_attribute)
 
-        opposite = OPPOSITE_ATTRIBUTES.get(context_attribute)
+                if claim_attribute == opposite:
+                    return True, (
+                        f"Attribute contradiction: claim describes "
+                        f"{subject} as '{claim_attribute}', but context "
+                        f"says '{context_attribute}'."
+                    )
 
-        # Check opposing attributes.
-        if claim_attribute == opposite:
-            return True, (
-                f"Attribute contradiction: claim describes {subject} "
-                f"as '{claim_attribute}', but context says "
-                f"'{context_attribute}'."
-            )
+                if claim_attribute == f"not_{context_attribute}":
+                    return True, (
+                        f"Attribute negation conflict for {subject}."
+                    )
 
-        # Handle explicit negation of the same attribute.
-        if claim_attribute == f"not_{context_attribute}":
-            return True, (
-                f"Attribute negation conflict for {subject}: "
-                f"claim negates '{context_attribute}', "
-                f"which the context asserts."
-            )
-
-        if context_attribute == f"not_{claim_attribute}":
-            return True, (
-                f"Attribute negation conflict for {subject}: "
-                f"context negates '{claim_attribute}', "
-                f"which the claim asserts."
-            )
+                if context_attribute == f"not_{claim_attribute}":
+                    return True, (
+                        f"Attribute negation conflict for {subject}."
+                    )
 
     return False, None
 
 
 # ============================================================
-# 9. ATOMIC CLAIM EVALUATION
+# 10. ATOMIC CLAIM EVALUATION
 # ============================================================
 
-def _evaluate_atomic_claim(claim: str, context: str) -> dict:
-    """
-    Evaluate one atomic claim without splitting it again.
+def _result(claim, status, similarity, reason):
+    return {
+        "claim": claim,
+        "status": status,
+        "similarity": similarity,
+        "reason": reason,
+    }
 
-    Evaluation order:
-    1. Empty input check.
-    2. Conflicting evidence detection.
-    3. Fact contradiction detection.
-    4. Attribute contradiction detection.
-    5. Semantic similarity fallback.
-    """
+
+def _evaluate_atomic_claim(claim: str, context: str) -> dict:
+    """Evaluate one atomic claim."""
 
     if not claim.strip() or not context.strip():
+        return _result(
+            claim,
+            "insufficient_evidence",
+            0.0,
+            "Claim or context is empty.",
+        )
 
-        return {
-            "claim": claim,
-            "status": "insufficient_evidence",
-            "similarity": 0.0,
-            "reason": "Claim or context is empty.",
-        }
+    # Repeated negation is ambiguous.
+    if re.search(r"\bnot\s+not\b", claim, re.IGNORECASE):
+        return _result(
+            claim,
+            "insufficient_evidence",
+            0.0,
+            "Repeated negation detected. The claim requires "
+            "more precise interpretation.",
+        )
 
-    # --------------------------------------------------------
-    # 1. Check whether the context itself contains conflicts.
-    # --------------------------------------------------------
-
-    conflicting, reason = check_conflicting_evidence(
-        claim,
-        context
-    )
+    # 1. Context conflict.
+    conflicting, reason = check_conflicting_evidence(claim, context)
 
     if conflicting:
+        return _result(
+            claim,
+            "insufficient_evidence",
+            0.0,
+            reason,
+        )
 
-        return {
-            "claim": claim,
-            "status": "insufficient_evidence",
-            "similarity": 0.0,
-            "reason": reason,
-        }
+    # 2. Structured fact contradiction.
+    contradiction, reason = check_fact_contradiction(claim, context)
 
-    # --------------------------------------------------------
-    # 2. Check subject-relation-object contradictions.
-    # --------------------------------------------------------
+    if contradiction:
+        return _result(
+            claim,
+            "contradicted",
+            0.0,
+            reason,
+        )
 
-    contradiction, reason = check_fact_contradiction(
-        claim,
-        context
+    # 3. Selected attribute contradiction.
+    contradiction, reason = check_attribute_contradiction(
+        claim, context
     )
 
     if contradiction:
+        return _result(
+            claim,
+            "contradicted",
+            0.0,
+            reason,
+        )
 
-        return {
-            "claim": claim,
-            "status": "contradicted",
-            "similarity": 0.0,
-            "reason": reason,
-        }
-
-
-    # 3. Check unsupported numerical details.
-    numeric_missing, reason = check_numeric_evidence(
-        claim,
-        context
-    )
+    # 4. Unsupported numeric detail.
+    numeric_missing, reason = check_numeric_evidence(claim, context)
 
     if numeric_missing:
-        return {
-            "claim": claim,
-            "status": "insufficient_evidence",
-            "similarity": 0.0,
-            "reason": reason,
-        }
+        return _result(
+            claim,
+            "insufficient_evidence",
+            0.0,
+            reason,
+        )
 
-    # --------------------------------------------------------
-    # 3. Check descriptive attribute contradictions.
-    # --------------------------------------------------------
-
-    contradiction, reason = check_attribute_contradiction(
-        claim,
-        context
-    )
-
-    if contradiction:
-
-        return {
-            "claim": claim,
-            "status": "contradicted",
-            "similarity": 0.0,
-            "reason": reason,
-        }
-
-
-    # --------------------------------------------------------
-    # 4. Detect ambiguous repeated negation.
-    # --------------------------------------------------------
-
-    if re.search(r"\bnot\s+not\b", claim, re.IGNORECASE):
-
-        return {
-            "claim": claim,
-            "status": "insufficient_evidence",
-            "similarity": 0.0,
-            "reason": (
-                "Repeated negation detected. "
-                "The claim requires more precise interpretation."
-            ),
-        }
-
-    # --------------------------------------------------------
-    # 5. Check interpreted vs compiled attributes.
-    # --------------------------------------------------------
-
-    language_attribute_pattern = re.compile(
-        r"\b(?P<subject>[a-z][a-z0-9_-]*)\s+is\s+"
-        r"(?:an?\s+)?(?P<attribute>interpreted|compiled)\b",
-        re.IGNORECASE,
-    )
-
-    claim_attribute = language_attribute_pattern.search(claim)
-    context_attributes = language_attribute_pattern.findall(context)
-
-    if claim_attribute:
-
-        claim_subject = claim_attribute.group("subject").lower()
-        claim_attribute_value = claim_attribute.group("attribute").lower()
-
-        for context_subject, context_attribute in context_attributes:
-
-            if (
-                context_subject.lower() == claim_subject
-                and context_attribute.lower() != claim_attribute_value
-            ):
-
-                return {
-                    "claim": claim,
-                    "status": "insufficient_evidence",
-                    "similarity": 0.0,
-                    "reason": (
-                        f"The context describes {claim_subject} as "
-                        f"{context_attribute}, but does not establish "
-                        f"the claim's {claim_attribute_value} attribute."
-                    ),
-                }
-
-    # --------------------------------------------------------
-    # 4. Compare against individual context sentences.
-    # --------------------------------------------------------
-
+    # 5. Semantic comparison against individual context sentences.
     context_sentences = extract_claims(context)
 
     similarities = [
@@ -558,55 +731,46 @@ def _evaluate_atomic_claim(claim: str, context: str) -> dict:
     best_similarity = max(similarities, default=0.0)
 
     if best_similarity >= 0.82:
+        return _result(
+            claim,
+            "supported",
+            best_similarity,
+            "High semantic similarity with a context sentence. "
+            "No contradiction was detected by the implemented rules.",
+        )
 
-        status = "supported"
-        reason = "High semantic similarity with a context sentence."
-
-    else:
-
-        status = "insufficient_evidence"
-        reason = "The context does not provide enough matching evidence."
-
-    return {
-        "claim": claim,
-        "status": status,
-        "similarity": best_similarity,
-        "reason": reason,
-    }
+    return _result(
+        claim,
+        "insufficient_evidence",
+        best_similarity,
+        "The context does not provide enough matching evidence.",
+    )
 
 
 # ============================================================
-# 10. COMPLETE CLAIM EVALUATION
+# 11. COMPLETE CLAIM EVALUATION
 # ============================================================
 
 def evaluate_claim(claim: str, context: str) -> dict:
     """
     Evaluate a claim.
 
-    If it contains multiple atomic claims, evaluate each
-    independently and aggregate their results.
+    Compound claims are evaluated independently and aggregated.
     """
 
     atomic_claims = extract_claims(claim)
 
     if not atomic_claims:
-
-        return {
-            "claim": claim,
-            "status": "insufficient_evidence",
-            "similarity": 0.0,
-            "reason": "No claims could be extracted.",
-        }
-
-    # Single atomic claim.
-    if len(atomic_claims) == 1:
-
-        return _evaluate_atomic_claim(
-            atomic_claims[0],
-            context
+        return _result(
+            claim,
+            "insufficient_evidence",
+            0.0,
+            "No claims could be extracted.",
         )
 
-    # Multiple atomic claims.
+    if len(atomic_claims) == 1:
+        return _evaluate_atomic_claim(atomic_claims[0], context)
+
     subclaim_results = [
         _evaluate_atomic_claim(atomic_claim, context)
         for atomic_claim in atomic_claims
@@ -618,23 +782,19 @@ def evaluate_claim(claim: str, context: str) -> dict:
     ]
 
     if "contradicted" in statuses:
-
         overall_status = "contradicted"
         reason = "At least one atomic claim contradicts the context."
 
     elif "insufficient_evidence" in statuses:
-
         overall_status = "insufficient_evidence"
         reason = "At least one atomic claim lacks sufficient evidence."
 
     else:
-
         overall_status = "supported"
         reason = "All atomic claims are supported by the context."
 
     average_similarity = sum(
-        result["similarity"]
-        for result in subclaim_results
+        result["similarity"] for result in subclaim_results
     ) / len(subclaim_results)
 
     return {
@@ -647,11 +807,11 @@ def evaluate_claim(claim: str, context: str) -> dict:
 
 
 # ============================================================
-# 11. COMPLETE ANSWER EVALUATION
+# 12. COMPLETE ANSWER EVALUATION
 # ============================================================
 
 def evaluate_answer(generated_answer: str, context: str) -> dict:
-    """Extract and evaluate all atomic claims in an answer."""
+    """Extract and evaluate all claims in a generated answer."""
 
     claims = extract_claims(generated_answer)
 

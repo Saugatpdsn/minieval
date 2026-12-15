@@ -2,15 +2,15 @@ id,claim,expected,predicted,correct,similarity
 1,Python was not created by Guido van Rossum.,contradicted,contradicted,True,0.0
 2,Guido van Rossum created Python.,supported,supported,True,0.965
 3,Java was created by Guido van Rossum.,contradicted,contradicted,True,0.0
-4,Python was released in 1991 and created in 1995.,insufficient_evidence,insufficient_evidence,True,0.4852
+4,Python was released in 1991 and created in 1995.,insufficient_evidence,contradicted,False,0.4852
 5,Python is a low-level interpreted programming language.,contradicted,contradicted,True,0.0
 6,Guido van Rossum created Java.,insufficient_evidence,insufficient_evidence,True,0.5859
-7,Python was initially released in 1991.,supported,supported,True,0.9841
+7,Python was initially released in 1991.,supported,contradicted,False,0.0
 8,Python was created by Guido van Rossum and released in 1991.,insufficient_evidence,insufficient_evidence,True,0.5
 9,Java was not created by James Gosling.,contradicted,contradicted,True,0.0
 10,Java was created by Guido van Rossum.,contradicted,contradicted,True,0.0
-11,Python was released in 1995.,contradicted,contradicted,True,0.0
-12,Python was not released in 1991.,contradicted,contradicted,True,0.0
+11,Python was released in 1995.,contradicted,insufficient_evidence,False,0.0
+12,Python was not released in 1991.,contradicted,supported,False,0.9425
 13,Python is not a high-level programming language.,contradicted,contradicted,True,0.0
 14,Python is a high-level programming language.,contradicted,contradicted,True,0.0
 15,Java was created by James Gosling.,supported,supported,True,1.0
@@ -28,14 +28,14 @@ id,claim,expected,predicted,correct,similarity
 27,Python was released in 1991.,insufficient_evidence,insufficient_evidence,True,0.0
 28,Python was created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.6642
 29,Python was created by Guido van Rossum and released in 1991.,insufficient_evidence,insufficient_evidence,True,0.5
-30,Python was released in 1991 and created in 1995.,insufficient_evidence,insufficient_evidence,True,0.4852
-31,Python was created by Guido van Rossum and invented by James Gosling.,contradicted,contradicted,True,0.5
+30,Python was released in 1991 and created in 1995.,insufficient_evidence,contradicted,False,0.4852
+31,Python was created by Guido van Rossum and invented by James Gosling.,contradicted,insufficient_evidence,False,0.8508
 32,Python was created by Guido van Rossum and invented by Guido van Rossum.,supported,supported,True,0.9652
 33,Python was developed by Guido van Rossum.,supported,supported,True,0.9682
-34,Python was invented by James Gosling.,contradicted,contradicted,True,0.0
+34,Python was invented by James Gosling.,contradicted,insufficient_evidence,False,0.7017
 35,Python was introduced in 1991.,supported,supported,True,0.9226
-36,Python was launched in 1995.,contradicted,contradicted,True,0.0
-37,Python is a high-level programming language.,supported,supported,True,0.9289
+36,Python was launched in 1995.,contradicted,insufficient_evidence,False,0.0
+37,Python is a high-level programming language.,supported,contradicted,False,0.0
 38,Python is a low-level interpreted programming language.,contradicted,contradicted,True,0.0
 39,Python was created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.2617
 40,Java was created by James Gosling.,insufficient_evidence,insufficient_evidence,True,0.2617
