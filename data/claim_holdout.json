@@ -1,0 +1,356 @@
+
+[
+  {
+    "id": "H001",
+    "category": "paraphrase",
+    "context": "Marie Curie conducted pioneering research on radioactivity.",
+    "claim": "Marie Curie carried out groundbreaking studies of radioactivity.",
+    "expected": "supported"
+  },
+  {
+    "id": "H002",
+    "category": "paraphrase",
+    "context": "The Amazon River flows through South America.",
+    "claim": "The Amazon River passes across the continent of South America.",
+    "expected": "supported"
+  },
+  {
+    "id": "H003",
+    "category": "entity_mismatch",
+    "context": "Marie Curie conducted research on radioactivity.",
+    "claim": "Albert Einstein conducted research on radioactivity.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "H004",
+    "category": "entity_mismatch",
+    "context": "The Eiffel Tower is located in Paris.",
+    "claim": "The Eiffel Tower is located in London.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "H005",
+    "category": "numerical_evidence",
+    "context": "The library contains 12000 books.",
+    "claim": "The library contains 15000 books.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "H006",
+    "category": "numerical_evidence",
+    "context": "The experiment used 250 samples.",
+    "claim": "The experiment used 250 samples.",
+    "expected": "supported"
+  },
+  {
+    "id": "H007",
+    "category": "negation",
+    "context": "The Earth revolves around the Sun.",
+    "claim": "The Earth does not revolve around the Sun.",
+    "expected": "contradicted"
+  },
+  {
+    "id": "H008",
+    "category": "missing_evidence",
+    "context": "The Pacific Ocean is the largest ocean on Earth.",
+    "claim": "The Pacific Ocean is the deepest ocean on Earth.",
+    "expected": "insufficient_evidence"
+  },
+  {
+    "id": "H009",
+    "category": "compound_claim",
+    "context": "The Eiffel Tower is in Paris. It was completed in 1889.",
+    "claim": "The Eiffel Tower is in Paris and was completed in 1889.",
+    "expected": "supported"
+  },
+  {
+    "id": "H010",
+    "category": "compound_claim",
+    "context": "The Eiffel Tower is in Paris. It was completed in 1889.",
+    "claim": "The Eiffel Tower is in Paris and was completed in 1890.",
+    "expected": "contradicted"
+  },
+
+
+{
+  "id": "H011",
+  "category": "paraphrase",
+  "context": "Water freezes at zero degrees Celsius under standard atmospheric pressure.",
+  "claim": "At standard atmospheric pressure, water turns into ice at 0 degrees Celsius.",
+  "expected": "supported"
+},
+{
+  "id": "H012",
+  "category": "paraphrase",
+  "context": "The human heart pumps blood throughout the body.",
+  "claim": "Blood is circulated through the body by the human heart.",
+  "expected": "supported"
+},
+{
+  "id": "H013",
+  "category": "paraphrase",
+  "context": "The Great Wall of China is located in China.",
+  "claim": "China is home to the Great Wall.",
+  "expected": "supported"
+},
+{
+  "id": "H014",
+  "category": "paraphrase",
+  "context": "Photosynthesis allows plants to convert light energy into chemical energy.",
+  "claim": "Plants use photosynthesis to transform sunlight into stored chemical energy.",
+  "expected": "supported"
+},
+{
+  "id": "H015",
+  "category": "paraphrase",
+  "context": "The Nile is a major river in northeastern Africa.",
+  "claim": "A major river called the Nile flows through northeastern Africa.",
+  "expected": "supported"
+},
+{
+  "id": "H016",
+  "category": "entity_mismatch",
+  "context": "The Mona Lisa was painted by Leonardo da Vinci.",
+  "claim": "The Mona Lisa was painted by Pablo Picasso.",
+  "expected": "contradicted"
+},
+{
+  "id": "H017",
+  "category": "entity_mismatch",
+  "context": "Mount Everest is located in the Himalayas.",
+  "claim": "Mount Kilimanjaro is located in the Himalayas.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H018",
+  "category": "entity_mismatch",
+  "context": "Ada Lovelace is often described as an early computer programmer.",
+  "claim": "Alan Turing is often described as an early computer programmer.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H019",
+  "category": "entity_mismatch",
+  "context": "The headquarters of the United Nations is in New York City.",
+  "claim": "The headquarters of the United Nations is in Geneva.",
+  "expected": "contradicted"
+},
+{
+  "id": "H020",
+  "category": "entity_mismatch",
+  "context": "The Amazon rainforest is primarily located in South America.",
+  "claim": "The Congo rainforest is primarily located in South America.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H021",
+  "category": "numerical_evidence",
+  "context": "A standard chessboard has 64 squares.",
+  "claim": "A standard chessboard has 64 squares.",
+  "expected": "supported"
+},
+{
+  "id": "H022",
+  "category": "numerical_evidence",
+  "context": "The team completed 18 experiments.",
+  "claim": "The team completed 28 experiments.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H023",
+  "category": "numerical_evidence",
+  "context": "The building has 12 floors.",
+  "claim": "The building has 10 floors.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H024",
+  "category": "numerical_evidence",
+  "context": "The dataset contains 500 records.",
+  "claim": "The dataset contains 500 records.",
+  "expected": "supported"
+},
+{
+  "id": "H025",
+  "category": "numerical_evidence",
+  "context": "The conference started in 2022.",
+  "claim": "The conference started in 2023.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H026",
+  "category": "negation",
+  "context": "The Moon orbits the Earth.",
+  "claim": "The Moon does not orbit the Earth.",
+  "expected": "contradicted"
+},
+{
+  "id": "H027",
+  "category": "negation",
+  "context": "Sound requires a medium to travel through.",
+  "claim": "Sound does not require a medium to travel through.",
+  "expected": "contradicted"
+},
+{
+  "id": "H028",
+  "category": "negation",
+  "context": "Some birds cannot fly.",
+  "claim": "All birds can fly.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H029",
+  "category": "negation",
+  "context": "The Earth is not flat.",
+  "claim": "The Earth is flat.",
+  "expected": "contradicted"
+},
+{
+  "id": "H030",
+  "category": "negation",
+  "context": "Not all mammals live on land.",
+  "claim": "All mammals live on land.",
+  "expected": "contradicted"
+},
+{
+  "id": "H031",
+  "category": "compound_claim",
+  "context": "The Sun is a star. It produces light and heat.",
+  "claim": "The Sun is a star and produces light and heat.",
+  "expected": "supported"
+},
+{
+  "id": "H032",
+  "category": "compound_claim",
+  "context": "The Pacific Ocean is the largest ocean. The Atlantic Ocean is the second largest.",
+  "claim": "The Pacific Ocean is the largest ocean and the Atlantic Ocean is the second largest.",
+  "expected": "supported"
+},
+{
+  "id": "H033",
+  "category": "compound_claim",
+  "context": "The human body has 206 bones in adulthood. The heart pumps blood.",
+  "claim": "The adult human body has 206 bones and the heart pumps blood.",
+  "expected": "supported"
+},
+{
+  "id": "H034",
+  "category": "compound_claim",
+  "context": "The Sun is a star. It produces light and heat.",
+  "claim": "The Sun is a star and is located at the center of the Milky Way.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H035",
+  "category": "compound_claim",
+  "context": "The Nile is in Africa. The Amazon is in South America.",
+  "claim": "The Nile is in Africa and the Amazon is in Europe.",
+  "expected": "contradicted"
+},
+{
+  "id": "H036",
+  "category": "missing_evidence",
+  "context": "The Earth has one natural satellite.",
+  "claim": "The Earth has one natural satellite named Luna.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H037",
+  "category": "missing_evidence",
+  "context": "The human brain is part of the central nervous system.",
+  "claim": "The human brain contains exactly 100 billion neurons.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H038",
+  "category": "missing_evidence",
+  "context": "The Eiffel Tower is a famous landmark in Paris.",
+  "claim": "The Eiffel Tower receives millions of visitors every year.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H039",
+  "category": "missing_evidence",
+  "context": "The Pacific Ocean covers a large portion of Earth's surface.",
+  "claim": "The Pacific Ocean is deeper than every other ocean at every point.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H040",
+  "category": "missing_evidence",
+  "context": "The computer uses a central processing unit.",
+  "claim": "The computer uses an eight-core central processing unit.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H041",
+  "category": "semantic_trap",
+  "context": "A whale is a mammal.",
+  "claim": "A whale is a fish.",
+  "expected": "contradicted"
+},
+{
+  "id": "H042",
+  "category": "semantic_trap",
+  "context": "The Earth rotates on its axis.",
+  "claim": "The Earth revolves around its axis.",
+  "expected": "supported"
+},
+{
+  "id": "H043",
+  "category": "semantic_trap",
+  "context": "Venus is the second planet from the Sun.",
+  "claim": "Mars is the second planet from the Sun.",
+  "expected": "contradicted"
+},
+{
+  "id": "H044",
+  "category": "semantic_trap",
+  "context": "A triangle has three sides.",
+  "claim": "A triangle has four sides.",
+  "expected": "contradicted"
+},
+{
+  "id": "H045",
+  "category": "semantic_trap",
+  "context": "The chemical symbol for gold is Au.",
+  "claim": "The chemical symbol for gold is Ag.",
+  "expected": "contradicted"
+},
+{
+  "id": "H046",
+  "category": "conflicting_evidence",
+  "context": "The event happened in 2018. Another record states that the event happened in 2019.",
+  "claim": "The event happened in 2018.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H047",
+  "category": "conflicting_evidence",
+  "context": "The report was written by Alice. A separate record also identifies Alice as its author.",
+  "claim": "The report was written by Alice.",
+  "expected": "supported"
+},
+{
+  "id": "H048",
+  "category": "conflicting_evidence",
+  "context": "The capital of Australia is Canberra. Another record states that Sydney is the capital of Australia.",
+  "claim": "Canberra is the capital of Australia.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H049",
+  "category": "conflicting_evidence",
+  "context": "The device weighs 2 kilograms. Another measurement records its weight as 5 kilograms.",
+  "claim": "The device weighs 2 kilograms.",
+  "expected": "insufficient_evidence"
+},
+{
+  "id": "H050",
+  "category": "conflicting_evidence",
+  "context": "The project was led by Maria. A second record states that the project was led by Daniel.",
+  "claim": "The project was led by Maria.",
+  "expected": "insufficient_evidence"
+}
+
+]
