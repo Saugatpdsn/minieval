@@ -6,7 +6,7 @@ ADV004,conflicting_evidence,Java was developed by James Gosling.,supported,suppo
 ADV005,negation,Python was not created by Guido van Rossum.,contradicted,contradicted,True,0.0
 ADV006,negation,Python was created by James Gosling.,contradicted,contradicted,True,0.0
 ADV007,negation,Python was created by Guido van Rossum and was not created by James Gosling.,supported,supported,True,0.8248
-ADV008,negation,Python was not not created by Guido van Rossum.,insufficient_evidence,supported,False,0.8958
+ADV008,negation,Python was not not created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.0
 ADV009,active_voice,Python was created by Guido van Rossum.,supported,supported,True,0.965
 ADV010,active_voice,Java was developed by James Gosling.,supported,supported,True,0.9593
 ADV011,active_voice,Python was created by James Gosling.,contradicted,contradicted,True,0.0
@@ -18,7 +18,7 @@ ADV016,entity_mismatch,Java was developed by Guido van Rossum.,contradicted,cont
 ADV017,entity_mismatch,Java was created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.5339
 ADV018,entity_mismatch,Python was developed by James Gosling.,insufficient_evidence,insufficient_evidence,True,0.643
 ADV019,semantic_trap,Python is a low-level programming language.,contradicted,contradicted,True,0.0
-ADV020,semantic_trap,Python is a compiled programming language.,insufficient_evidence,supported,False,0.8645
+ADV020,semantic_trap,Python is a compiled programming language.,insufficient_evidence,insufficient_evidence,True,0.0
 ADV021,paraphrase,Guido van Rossum developed Python.,supported,supported,True,0.9421
 ADV022,paraphrase,The initial release of Python happened in 1991.,supported,supported,True,0.926
 ADV023,missing_evidence,Python was created by Guido van Rossum.,insufficient_evidence,insufficient_evidence,True,0.6965
