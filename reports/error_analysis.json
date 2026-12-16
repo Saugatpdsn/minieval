@@ -1,0 +1,107 @@
+{
+    "total_examples": 6,
+    "examples_with_low_scores": 4,
+    "total_unsupported_claims": 3,
+    "metric_failure_counts": {
+        "correctness_score": 3,
+        "faithfulness_score": 3,
+        "relevancy_score": 1,
+        "hallucination_score": 3
+    },
+    "low_score_examples": [
+        {
+            "id": 2,
+            "question": "Who created Python?",
+            "failed_metrics": [
+                {
+                    "metric": "correctness_score",
+                    "score": 0.5647,
+                    "threshold": 0.6
+                },
+                {
+                    "metric": "faithfulness_score",
+                    "score": 0.5,
+                    "threshold": 0.6
+                },
+                {
+                    "metric": "hallucination_score",
+                    "score": 0.0,
+                    "threshold": 0.6
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "question": "What is RAG?",
+            "failed_metrics": [
+                {
+                    "metric": "relevancy_score",
+                    "score": 0.4964,
+                    "threshold": 0.6
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "question": "What is machine learning?",
+            "failed_metrics": [
+                {
+                    "metric": "correctness_score",
+                    "score": 0.4793,
+                    "threshold": 0.6
+                },
+                {
+                    "metric": "faithfulness_score",
+                    "score": 0.25,
+                    "threshold": 0.6
+                },
+                {
+                    "metric": "hallucination_score",
+                    "score": 0.0,
+                    "threshold": 0.6
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "question": "What is an LLM hallucination?",
+            "failed_metrics": [
+                {
+                    "metric": "correctness_score",
+                    "score": 0.5924,
+                    "threshold": 0.6
+                },
+                {
+                    "metric": "faithfulness_score",
+                    "score": 0.5455,
+                    "threshold": 0.6
+                },
+                {
+                    "metric": "hallucination_score",
+                    "score": 0.0,
+                    "threshold": 0.6
+                }
+            ]
+        }
+    ],
+    "unsupported_claims": [
+        {
+            "id": 2,
+            "question": "Who created Python?",
+            "claim": "Python was created by James Gosling.",
+            "reason": "Insufficient lexical or numeric evidence"
+        },
+        {
+            "id": 4,
+            "question": "What is machine learning?",
+            "claim": "Machine learning is the process of manually programming every possible decision.",
+            "reason": "Insufficient lexical or numeric evidence"
+        },
+        {
+            "id": 6,
+            "question": "What is an LLM hallucination?",
+            "claim": "An LLM hallucination happens when a model generates information that is not supported by reliable evidence.",
+            "reason": "Insufficient lexical or numeric evidence"
+        }
+    ]
+}

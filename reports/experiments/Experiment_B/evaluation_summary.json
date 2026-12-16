@@ -1,0 +1,9 @@
+{
+    "total_examples": 6,
+    "evaluated_examples": 6,
+    "failed_examples": 0,
+    "correctness_score": 0.8731,
+    "faithfulness_score": 0.9306,
+    "relevancy_score": 0.7313,
+    "hallucination_score": 1.0
+}

@@ -1,0 +1,6 @@
+metric,Experiment_A,Experiment_B,difference,outcome
+correctness_score,0.7727,0.8731,0.1003,improved
+faithfulness_score,0.6405,0.9306,0.29,improved
+relevancy_score,0.7251,0.7313,0.0061,improved
+hallucination_score,0.5,1.0,0.5,improved
+unsupported_claims,3.0,0.0,-3.0,improved

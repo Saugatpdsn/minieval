@@ -1,0 +1,11 @@
+id,question,metric,score,threshold
+2,Who created Python?,correctness_score,0.5647,0.6
+2,Who created Python?,faithfulness_score,0.5,0.6
+2,Who created Python?,hallucination_score,0.0,0.6
+3,What is RAG?,relevancy_score,0.4964,0.6
+4,What is machine learning?,correctness_score,0.4793,0.6
+4,What is machine learning?,faithfulness_score,0.25,0.6
+4,What is machine learning?,hallucination_score,0.0,0.6
+6,What is an LLM hallucination?,correctness_score,0.5924,0.6
+6,What is an LLM hallucination?,faithfulness_score,0.5455,0.6
+6,What is an LLM hallucination?,hallucination_score,0.0,0.6

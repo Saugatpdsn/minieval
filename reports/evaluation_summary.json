@@ -1,4 +1,7 @@
 {
+    "total_examples": 6,
+    "evaluated_examples": 6,
+    "failed_examples": 0,
     "correctness_score": 0.7727,
     "faithfulness_score": 0.6405,
     "relevancy_score": 0.7251,

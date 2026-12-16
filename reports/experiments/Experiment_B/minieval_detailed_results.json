@@ -1,0 +1,188 @@
+[
+    {
+        "id": 1,
+        "question": "What is Python?",
+        "reference_answer": "Python is a high-level interpreted programming language.",
+        "generated_answer": "Python is a high-level, interpreted programming language.",
+        "exact_match": 1.0,
+        "keyword_precision": 1.0,
+        "keyword_recall": 1.0,
+        "keyword_f1": 1.0,
+        "semantic_similarity": 0.9934,
+        "correctness_score": 0.996,
+        "faithfulness_score": 1.0,
+        "supported_keywords": 5,
+        "total_keywords": 5,
+        "relevancy_score": 0.854,
+        "hallucination_score": 1.0,
+        "unsupported_claim_ratio": 0.0,
+        "total_claims": 1,
+        "supported_claims": 1,
+        "unsupported_claims": 0,
+        "claim_details": [
+            {
+                "claim": "Python is a high-level, interpreted programming language.",
+                "keyword_coverage": 1.0,
+                "numbers_match": true,
+                "support_score": 1.0,
+                "is_supported": true,
+                "reason": "Supported by lexical evidence"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "question": "Who created Python?",
+        "reference_answer": "Python was created by Guido van Rossum.",
+        "generated_answer": "Python was created by Guido van Rossum.",
+        "exact_match": 1.0,
+        "keyword_precision": 1.0,
+        "keyword_recall": 1.0,
+        "keyword_f1": 1.0,
+        "semantic_similarity": 1.0,
+        "correctness_score": 1.0,
+        "faithfulness_score": 1.0,
+        "supported_keywords": 5,
+        "total_keywords": 5,
+        "relevancy_score": 0.8621,
+        "hallucination_score": 1.0,
+        "unsupported_claim_ratio": 0.0,
+        "total_claims": 1,
+        "supported_claims": 1,
+        "unsupported_claims": 0,
+        "claim_details": [
+            {
+                "claim": "Python was created by Guido van Rossum.",
+                "keyword_coverage": 1.0,
+                "numbers_match": true,
+                "support_score": 1.0,
+                "is_supported": true,
+                "reason": "Supported by lexical evidence"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "question": "What is RAG?",
+        "reference_answer": "RAG combines retrieval and generation to produce context-aware answers.",
+        "generated_answer": "RAG combines information retrieval with generation to provide context-aware answers.",
+        "exact_match": 0.0,
+        "keyword_precision": 0.75,
+        "keyword_recall": 0.8571,
+        "keyword_f1": 0.8,
+        "semantic_similarity": 0.966,
+        "correctness_score": 0.7396,
+        "faithfulness_score": 0.875,
+        "supported_keywords": 7,
+        "total_keywords": 8,
+        "relevancy_score": 0.4842,
+        "hallucination_score": 1.0,
+        "unsupported_claim_ratio": 0.0,
+        "total_claims": 1,
+        "supported_claims": 1,
+        "unsupported_claims": 0,
+        "claim_details": [
+            {
+                "claim": "RAG combines information retrieval with generation to provide context-aware answers.",
+                "keyword_coverage": 0.875,
+                "numbers_match": true,
+                "support_score": 0.875,
+                "is_supported": true,
+                "reason": "Supported by lexical evidence"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "question": "What is machine learning?",
+        "reference_answer": "Machine learning enables systems to learn patterns from data.",
+        "generated_answer": "Machine learning allows systems to learn patterns from data.",
+        "exact_match": 0.0,
+        "keyword_precision": 0.875,
+        "keyword_recall": 0.875,
+        "keyword_f1": 0.875,
+        "semantic_similarity": 0.9855,
+        "correctness_score": 0.7663,
+        "faithfulness_score": 0.875,
+        "supported_keywords": 7,
+        "total_keywords": 8,
+        "relevancy_score": 0.7471,
+        "hallucination_score": 1.0,
+        "unsupported_claim_ratio": 0.0,
+        "total_claims": 1,
+        "supported_claims": 1,
+        "unsupported_claims": 0,
+        "claim_details": [
+            {
+                "claim": "Machine learning allows systems to learn patterns from data.",
+                "keyword_coverage": 0.875,
+                "numbers_match": true,
+                "support_score": 0.875,
+                "is_supported": true,
+                "reason": "Supported by lexical evidence"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "question": "What is LangGraph?",
+        "reference_answer": "LangGraph is a framework for building stateful graph-based applications.",
+        "generated_answer": "LangGraph is a framework for building stateful graph-based applications.",
+        "exact_match": 1.0,
+        "keyword_precision": 1.0,
+        "keyword_recall": 1.0,
+        "keyword_f1": 1.0,
+        "semantic_similarity": 1.0,
+        "correctness_score": 1.0,
+        "faithfulness_score": 0.8333,
+        "supported_keywords": 5,
+        "total_keywords": 6,
+        "relevancy_score": 0.6689,
+        "hallucination_score": 1.0,
+        "unsupported_claim_ratio": 0.0,
+        "total_claims": 1,
+        "supported_claims": 1,
+        "unsupported_claims": 0,
+        "claim_details": [
+            {
+                "claim": "LangGraph is a framework for building stateful graph-based applications.",
+                "keyword_coverage": 0.8333,
+                "numbers_match": true,
+                "support_score": 0.8333,
+                "is_supported": true,
+                "reason": "Supported by lexical evidence"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "question": "What is an LLM hallucination?",
+        "reference_answer": "An LLM hallucination is false or unsupported information generated by a language model.",
+        "generated_answer": "An LLM hallucination occurs when a language model generates false or unsupported information.",
+        "exact_match": 0.0,
+        "keyword_precision": 0.7,
+        "keyword_recall": 0.875,
+        "keyword_f1": 0.7778,
+        "semantic_similarity": 0.9683,
+        "correctness_score": 0.7365,
+        "faithfulness_score": 1.0,
+        "supported_keywords": 10,
+        "total_keywords": 10,
+        "relevancy_score": 0.7713,
+        "hallucination_score": 1.0,
+        "unsupported_claim_ratio": 0.0,
+        "total_claims": 1,
+        "supported_claims": 1,
+        "unsupported_claims": 0,
+        "claim_details": [
+            {
+                "claim": "An LLM hallucination occurs when a language model generates false or unsupported information.",
+                "keyword_coverage": 1.0,
+                "numbers_match": true,
+                "support_score": 1.0,
+                "is_supported": true,
+                "reason": "Supported by lexical evidence"
+            }
+        ]
+    }
+]
